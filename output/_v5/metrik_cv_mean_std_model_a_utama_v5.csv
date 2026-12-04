@@ -1,0 +1,14 @@
+Metrik,Mean,Std
+accuracy,0.731614,0.014938
+precision_tepat_waktu,0.596868,0.024198
+recall_tepat_waktu,0.607416,0.078947
+f1_tepat_waktu,0.599284,0.040148
+precision_tidak_tepat_waktu,0.803208,0.026257
+recall_tidak_tepat_waktu,0.793724,0.034575
+f1_tidak_tepat_waktu,0.797546,0.011816
+precision_macro,0.700038,0.018008
+recall_macro,0.70057,0.027034
+f1_macro,0.698415,0.021819
+precision_weighted,0.734415,0.019406
+recall_weighted,0.731614,0.014938
+f1_weighted,0.731449,0.016595

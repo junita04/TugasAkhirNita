@@ -1,0 +1,21 @@
+{
+  "formula": "round_half_up(total_sks / semester, 2)",
+  "training": {
+    "rows": 15673,
+    "changed": 12627,
+    "max_abs_diff": 18.12
+  },
+  "inference": {
+    "rows": 12600,
+    "changed": 11,
+    "max_abs_diff": 12.8
+  },
+  "total_changed": 12638,
+  "max_abs_diff": 18.12,
+  "outputs": {
+    "training_excel": "/opt/airflow/data/data fix/training_v2_schema_final.xlsx",
+    "inference_excel": "/opt/airflow/data/data fix/inference_v2_schema_final.xlsx",
+    "training_table": "hive_iceberg.feature_store.training_v2_schema_final",
+    "inference_table": "hive_iceberg.feature_store.inference_v2_schema_final"
+  }
+}

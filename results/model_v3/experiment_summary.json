@@ -1,0 +1,886 @@
+{
+  "dataset": {
+    "training_v3": 15673,
+    "training_tepat_waktu": 3093,
+    "training_terlambat": 12580,
+    "training_angkatan_min": 2012,
+    "training_angkatan_max": 2021,
+    "inference_v3": 12600,
+    "inference_angkatan": {
+      "2022": 4208,
+      "2023": 4046,
+      "2024": 4346
+    },
+    "inference_labeled_2022": 99,
+    "split_train": 12538,
+    "split_test": 3135
+  },
+  "preprocessing": {
+    "angkatan_enc": "2012-2015 -> 0; 2016-2018 -> 1; >=2019 -> 2",
+    "categorical_features": [
+      "angkatan_enc",
+      "jk_enc",
+      "ipk_kategori"
+    ],
+    "model_a_numerical": [
+      "total_sks",
+      "jumlah_mk"
+    ],
+    "model_b_numerical": [
+      "selisih_sks",
+      "kecepatan_sks_per_semester"
+    ],
+    "target": {
+      "0": "Tepat Waktu",
+      "1": "Terlambat"
+    }
+  },
+  "feature_diagnostics": {
+    "total_sks": {
+      "mean_label_0": 146.53831231813774,
+      "mean_label_1": 146.59554848966613,
+      "min": 37.0,
+      "max": 183.0,
+      "n_unique": 95,
+      "corr_with_label": 0.004213722965772803
+    },
+    "jumlah_mk": {
+      "mean_label_0": 57.5082444228904,
+      "mean_label_1": 57.16454689984102,
+      "min": 14.0,
+      "max": 75.0,
+      "n_unique": 50,
+      "corr_with_label": -0.036664968972809804
+    },
+    "selisih_sks": {
+      "mean_label_0": 2.7578402845134176,
+      "mean_label_1": 2.9339427662957074,
+      "min": -104.0,
+      "max": 39.0,
+      "n_unique": 88,
+      "corr_with_label": 0.008824379768990497
+    },
+    "kecepatan_sks_per_semester": {
+      "mean_label_0": 18.31906563207242,
+      "mean_label_1": 18.326490461049286,
+      "min": 4.63,
+      "max": 22.88,
+      "n_unique": 95,
+      "corr_with_label": 0.004371686735378096,
+      "median_denominator_total_sks": 8.0
+    },
+    "ipk": {
+      "mean_label_0": 3.408593598448109,
+      "mean_label_1": 2.9480572337042923,
+      "min": 0.66,
+      "max": 3.99,
+      "n_unique": 291,
+      "corr_with_label": -0.4195527478966263
+    },
+    "ip": {
+      "mean_label_0": 3.3907242159715487,
+      "mean_label_1": 2.951614467408585,
+      "min": 0.0,
+      "max": 4.0,
+      "n_unique": 282,
+      "corr_with_label": -0.4183362023967594
+    }
+  },
+  "models": {
+    "model_a_utama": {
+      "display_name": "Model A (Utama)",
+      "best_params": {
+        "weight_cat": 0.9,
+        "weight_gauss": 0.1
+      },
+      "cv_folds": 10,
+      "cv_best_oof_metrics": {
+        "Weight Cat": 0.9,
+        "Weight Gauss": 0.1,
+        "Total Weight": 1.0,
+        "Accuracy": 0.8309937789121072,
+        "Precision Tepat Waktu": 0.6621004566210046,
+        "Recall Tepat Waktu": 0.29304769603880354,
+        "F1 Tepat Waktu": 0.4062762678621462,
+        "Precision Terlambat": 0.8471554662238924,
+        "Recall Terlambat": 0.9632352941176471,
+        "F1 Terlambat": 0.9014739387176268
+      },
+      "cv_per_fold_summary": {
+        "Accuracy": {
+          "mean": 0.8309938126168648,
+          "std": 0.005452406236364084
+        },
+        "Precision Tepat Waktu": {
+          "mean": 0.662214011362523,
+          "std": 0.030413389267499615
+        },
+        "Recall Tepat Waktu": {
+          "mean": 0.29302109181141434,
+          "std": 0.024495366111024628
+        },
+        "F1 Tepat Waktu": {
+          "mean": 0.4058631752301752,
+          "std": 0.02672681383583022
+        },
+        "Precision Terlambat": {
+          "mean": 0.8471756902776976,
+          "std": 0.004274302581074759
+        },
+        "Recall Terlambat": {
+          "mean": 0.9632346931321702,
+          "std": 0.004323481638572444
+        },
+        "F1 Terlambat": {
+          "mean": 0.9014760115541582,
+          "std": 0.0030847901886052066
+        }
+      },
+      "grid": [
+        {
+          "Weight Cat": 0.1,
+          "Weight Gauss": 0.9,
+          "Total Weight": 1.0,
+          "Accuracy": 0.80268,
+          "Precision Tepat Waktu": 0.0,
+          "Recall Tepat Waktu": 0.0,
+          "F1 Tepat Waktu": 0.0,
+          "Precision Terlambat": 0.80268,
+          "Recall Terlambat": 1.0,
+          "F1 Terlambat": 0.890541,
+          "ROC-AUC": 0.696324,
+          "CM Aktual Tepat, Pred Tepat": 0,
+          "CM Aktual Tepat, Pred Terlambat": 2474,
+          "CM Aktual Terlambat, Pred Tepat": 0,
+          "CM Aktual Terlambat, Pred Terlambat": 10064
+        },
+        {
+          "Weight Cat": 0.2,
+          "Weight Gauss": 0.8,
+          "Total Weight": 1.0,
+          "Accuracy": 0.80268,
+          "Precision Tepat Waktu": 0.0,
+          "Recall Tepat Waktu": 0.0,
+          "F1 Tepat Waktu": 0.0,
+          "Precision Terlambat": 0.80268,
+          "Recall Terlambat": 1.0,
+          "F1 Terlambat": 0.890541,
+          "ROC-AUC": 0.738762,
+          "CM Aktual Tepat, Pred Tepat": 0,
+          "CM Aktual Tepat, Pred Terlambat": 2474,
+          "CM Aktual Terlambat, Pred Tepat": 0,
+          "CM Aktual Terlambat, Pred Terlambat": 10064
+        },
+        {
+          "Weight Cat": 0.3,
+          "Weight Gauss": 0.7,
+          "Total Weight": 1.0,
+          "Accuracy": 0.80276,
+          "Precision Tepat Waktu": 1.0,
+          "Recall Tepat Waktu": 0.000404,
+          "F1 Tepat Waktu": 0.000808,
+          "Precision Terlambat": 0.802744,
+          "Recall Terlambat": 1.0,
+          "F1 Terlambat": 0.89058,
+          "ROC-AUC": 0.756423,
+          "CM Aktual Tepat, Pred Tepat": 1,
+          "CM Aktual Tepat, Pred Terlambat": 2473,
+          "CM Aktual Terlambat, Pred Tepat": 0,
+          "CM Aktual Terlambat, Pred Terlambat": 10064
+        },
+        {
+          "Weight Cat": 0.4,
+          "Weight Gauss": 0.6,
+          "Total Weight": 1.0,
+          "Accuracy": 0.80276,
+          "Precision Tepat Waktu": 0.526316,
+          "Recall Tepat Waktu": 0.004042,
+          "F1 Tepat Waktu": 0.008022,
+          "Precision Terlambat": 0.803179,
+          "Recall Terlambat": 0.999106,
+          "F1 Terlambat": 0.890493,
+          "ROC-AUC": 0.770339,
+          "CM Aktual Tepat, Pred Tepat": 10,
+          "CM Aktual Tepat, Pred Terlambat": 2464,
+          "CM Aktual Terlambat, Pred Tepat": 9,
+          "CM Aktual Terlambat, Pred Terlambat": 10055
+        },
+        {
+          "Weight Cat": 0.5,
+          "Weight Gauss": 0.5,
+          "Total Weight": 1.0,
+          "Accuracy": 0.807146,
+          "Precision Tepat Waktu": 0.616667,
+          "Recall Tepat Waktu": 0.059822,
+          "F1 Tepat Waktu": 0.109064,
+          "Precision Terlambat": 0.810864,
+          "Recall Terlambat": 0.990859,
+          "F1 Terlambat": 0.89187,
+          "ROC-AUC": 0.783988,
+          "CM Aktual Tepat, Pred Tepat": 148,
+          "CM Aktual Tepat, Pred Terlambat": 2326,
+          "CM Aktual Terlambat, Pred Tepat": 92,
+          "CM Aktual Terlambat, Pred Terlambat": 9972
+        },
+        {
+          "Weight Cat": 0.6,
+          "Weight Gauss": 0.4,
+          "Total Weight": 1.0,
+          "Accuracy": 0.818552,
+          "Precision Tepat Waktu": 0.677362,
+          "Recall Tepat Waktu": 0.153597,
+          "F1 Tepat Waktu": 0.250412,
+          "Precision Terlambat": 0.825165,
+          "Recall Terlambat": 0.982015,
+          "F1 Terlambat": 0.896783,
+          "ROC-AUC": 0.791558,
+          "CM Aktual Tepat, Pred Tepat": 380,
+          "CM Aktual Tepat, Pred Terlambat": 2094,
+          "CM Aktual Terlambat, Pred Tepat": 181,
+          "CM Aktual Terlambat, Pred Terlambat": 9883
+        },
+        {
+          "Weight Cat": 0.7,
+          "Weight Gauss": 0.3,
+          "Total Weight": 1.0,
+          "Accuracy": 0.819509,
+          "Precision Tepat Waktu": 0.664075,
+          "Recall Tepat Waktu": 0.172595,
+          "F1 Tepat Waktu": 0.273981,
+          "Precision Terlambat": 0.827911,
+          "Recall Terlambat": 0.978537,
+          "F1 Terlambat": 0.896944,
+          "ROC-AUC": 0.799182,
+          "CM Aktual Tepat, Pred Tepat": 427,
+          "CM Aktual Tepat, Pred Terlambat": 2047,
+          "CM Aktual Terlambat, Pred Tepat": 216,
+          "CM Aktual Terlambat, Pred Terlambat": 9848
+        },
+        {
+          "Weight Cat": 0.8,
+          "Weight Gauss": 0.2,
+          "Total Weight": 1.0,
+          "Accuracy": 0.826448,
+          "Precision Tepat Waktu": 0.651116,
+          "Recall Tepat Waktu": 0.259499,
+          "F1 Tepat Waktu": 0.371098,
+          "Precision Terlambat": 0.841413,
+          "Recall Terlambat": 0.965819,
+          "F1 Terlambat": 0.899334,
+          "ROC-AUC": 0.801905,
+          "CM Aktual Tepat, Pred Tepat": 642,
+          "CM Aktual Tepat, Pred Terlambat": 1832,
+          "CM Aktual Terlambat, Pred Tepat": 344,
+          "CM Aktual Terlambat, Pred Terlambat": 9720
+        },
+        {
+          "Weight Cat": 0.9,
+          "Weight Gauss": 0.1,
+          "Total Weight": 1.0,
+          "Accuracy": 0.830994,
+          "Precision Tepat Waktu": 0.6621,
+          "Recall Tepat Waktu": 0.293048,
+          "F1 Tepat Waktu": 0.406276,
+          "Precision Terlambat": 0.847155,
+          "Recall Terlambat": 0.963235,
+          "F1 Terlambat": 0.901474,
+          "ROC-AUC": 0.802198,
+          "CM Aktual Tepat, Pred Tepat": 725,
+          "CM Aktual Tepat, Pred Terlambat": 1749,
+          "CM Aktual Terlambat, Pred Tepat": 370,
+          "CM Aktual Terlambat, Pred Terlambat": 9694
+        }
+      ],
+      "holdout": {
+        "accuracy": 0.8395534290271133,
+        "precision_tepat_waktu": 0.704225352112676,
+        "recall_tepat_waktu": 0.32310177705977383,
+        "f1_tepat_waktu": 0.4429678848283499,
+        "precision_terlambat": 0.8530340231497721,
+        "recall_terlambat": 0.9666136724960255,
+        "f1_terlambat": 0.9062791130985653,
+        "roc_auc": 0.8368608915862551,
+        "n_test": 3135,
+        "n_test_tepat_waktu": 619,
+        "n_test_terlambat": 2516,
+        "confusion_matrix_labels": [
+          "Tepat Waktu",
+          "Terlambat"
+        ],
+        "confusion_matrix": [
+          [
+            200,
+            419
+          ],
+          [
+            84,
+            2432
+          ]
+        ]
+      },
+      "holdout_classification_report": {
+        "Tepat Waktu": {
+          "precision": 0.704225352112676,
+          "recall": 0.32310177705977383,
+          "f1-score": 0.4429678848283499,
+          "support": 619.0
+        },
+        "Terlambat": {
+          "precision": 0.8530340231497721,
+          "recall": 0.9666136724960255,
+          "f1-score": 0.9062791130985653,
+          "support": 2516.0
+        },
+        "accuracy": 0.8395534290271133,
+        "macro avg": {
+          "precision": 0.778629687631224,
+          "recall": 0.6448577247778997,
+          "f1-score": 0.6746234989634576,
+          "support": 3135.0
+        },
+        "weighted avg": {
+          "precision": 0.8236520239880617,
+          "recall": 0.8395534290271133,
+          "f1-score": 0.8147991608499966,
+          "support": 3135.0
+        }
+      },
+      "inference_distribution": [
+        {
+          "prediksi": 0,
+          "label": "Tepat Waktu",
+          "jumlah": 315,
+          "persen": 2.5
+        },
+        {
+          "prediksi": 1,
+          "label": "Terlambat",
+          "jumlah": 12285,
+          "persen": 97.5
+        },
+        {
+          "prediksi": "TOTAL",
+          "label": "",
+          "jumlah": 12600,
+          "persen": 100.0
+        }
+      ],
+      "by_angkatan": [
+        {
+          "angkatan": 2022,
+          "total": 4208,
+          "tepat_waktu": 315,
+          "terlambat": 3893,
+          "rata_prob_terlambat": 0.803205,
+          "persen_terlambat": 92.514259
+        },
+        {
+          "angkatan": 2023,
+          "total": 4046,
+          "tepat_waktu": 0,
+          "terlambat": 4046,
+          "rata_prob_terlambat": 0.999873,
+          "persen_terlambat": 100.0
+        },
+        {
+          "angkatan": 2024,
+          "total": 4346,
+          "tepat_waktu": 0,
+          "terlambat": 4346,
+          "rata_prob_terlambat": 1.0,
+          "persen_terlambat": 100.0
+        },
+        {
+          "angkatan": "TOTAL",
+          "total": 12600,
+          "tepat_waktu": 315,
+          "terlambat": 12285,
+          "rata_prob_terlambat": 0.934236,
+          "persen_terlambat": 97.5
+        }
+      ],
+      "labeled_2022_99": {
+        "n": 99,
+        "n_aktual_tepat_waktu": 99,
+        "n_aktual_terlambat": 0,
+        "n_pred_tepat_waktu": 50,
+        "n_pred_terlambat": 49,
+        "accuracy": 0.5050505050505051,
+        "precision_tepat_waktu": 1.0,
+        "recall_tepat_waktu": 0.5050505050505051,
+        "f1_tepat_waktu": 0.6711409395973155,
+        "precision_terlambat": 0.0,
+        "recall_terlambat": 0.0,
+        "f1_terlambat": 0.0,
+        "confusion_matrix": [
+          [
+            50,
+            49
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "classification_report": {
+          "Tepat Waktu": {
+            "precision": 1.0,
+            "recall": 0.5050505050505051,
+            "f1-score": 0.6711409395973155,
+            "support": 99.0
+          },
+          "Terlambat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.5050505050505051,
+          "macro avg": {
+            "precision": 0.5,
+            "recall": 0.25252525252525254,
+            "f1-score": 0.33557046979865773,
+            "support": 99.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 0.5050505050505051,
+            "f1-score": 0.6711409395973155,
+            "support": 99.0
+          }
+        }
+      }
+    },
+    "model_b_pembanding": {
+      "display_name": "Model B (Pembanding)",
+      "best_params": {
+        "weight_cat": 0.9,
+        "weight_gauss": 0.1
+      },
+      "cv_folds": 10,
+      "cv_best_oof_metrics": {
+        "Weight Cat": 0.9,
+        "Weight Gauss": 0.1,
+        "Total Weight": 1.0,
+        "Accuracy": 0.8302759610783219,
+        "Precision Tepat Waktu": 0.6578467153284672,
+        "Recall Tepat Waktu": 0.2914308811641067,
+        "F1 Tepat Waktu": 0.40392156862745093,
+        "Precision Terlambat": 0.8467925187904213,
+        "Recall Terlambat": 0.9627384737678856,
+        "F1 Terlambat": 0.9010508695247839
+      },
+      "cv_per_fold_summary": {
+        "Accuracy": {
+          "mean": 0.8302759819813629,
+          "std": 0.005881321323622959
+        },
+        "Precision Tepat Waktu": {
+          "mean": 0.6578392786294358,
+          "std": 0.032512317862227
+        },
+        "Recall Tepat Waktu": {
+          "mean": 0.2914016586130338,
+          "std": 0.025848682706437587
+        },
+        "F1 Tepat Waktu": {
+          "mean": 0.40347224582399316,
+          "std": 0.028565575709856163
+        },
+        "Precision Terlambat": {
+          "mean": 0.8468142909187633,
+          "std": 0.004546640331504486
+        },
+        "Recall Terlambat": {
+          "mean": 0.9627379713772974,
+          "std": 0.004429218812372188
+        },
+        "F1 Terlambat": {
+          "mean": 0.9010535389135841,
+          "std": 0.0033206859918122264
+        }
+      },
+      "grid": [
+        {
+          "Weight Cat": 0.1,
+          "Weight Gauss": 0.9,
+          "Total Weight": 1.0,
+          "Accuracy": 0.800447,
+          "Precision Tepat Waktu": 0.195652,
+          "Recall Tepat Waktu": 0.003638,
+          "F1 Tepat Waktu": 0.007143,
+          "Precision Terlambat": 0.802674,
+          "Recall Terlambat": 0.996324,
+          "F1 Terlambat": 0.889076,
+          "ROC-AUC": 0.708988,
+          "CM Aktual Tepat, Pred Tepat": 9,
+          "CM Aktual Tepat, Pred Terlambat": 2465,
+          "CM Aktual Terlambat, Pred Tepat": 37,
+          "CM Aktual Terlambat, Pred Terlambat": 10027
+        },
+        {
+          "Weight Cat": 0.2,
+          "Weight Gauss": 0.8,
+          "Total Weight": 1.0,
+          "Accuracy": 0.800845,
+          "Precision Tepat Waktu": 0.219512,
+          "Recall Tepat Waktu": 0.003638,
+          "F1 Tepat Waktu": 0.007157,
+          "Precision Terlambat": 0.802753,
+          "Recall Terlambat": 0.99682,
+          "F1 Terlambat": 0.889322,
+          "ROC-AUC": 0.744187,
+          "CM Aktual Tepat, Pred Tepat": 9,
+          "CM Aktual Tepat, Pred Terlambat": 2465,
+          "CM Aktual Terlambat, Pred Tepat": 32,
+          "CM Aktual Terlambat, Pred Terlambat": 10032
+        },
+        {
+          "Weight Cat": 0.3,
+          "Weight Gauss": 0.7,
+          "Total Weight": 1.0,
+          "Accuracy": 0.801005,
+          "Precision Tepat Waktu": 0.230769,
+          "Recall Tepat Waktu": 0.003638,
+          "F1 Tepat Waktu": 0.007163,
+          "Precision Terlambat": 0.802784,
+          "Recall Terlambat": 0.997019,
+          "F1 Terlambat": 0.889421,
+          "ROC-AUC": 0.757313,
+          "CM Aktual Tepat, Pred Tepat": 9,
+          "CM Aktual Tepat, Pred Terlambat": 2465,
+          "CM Aktual Terlambat, Pred Tepat": 30,
+          "CM Aktual Terlambat, Pred Terlambat": 10034
+        },
+        {
+          "Weight Cat": 0.4,
+          "Weight Gauss": 0.6,
+          "Total Weight": 1.0,
+          "Accuracy": 0.801164,
+          "Precision Tepat Waktu": 0.243243,
+          "Recall Tepat Waktu": 0.003638,
+          "F1 Tepat Waktu": 0.007168,
+          "Precision Terlambat": 0.802816,
+          "Recall Terlambat": 0.997218,
+          "F1 Terlambat": 0.889519,
+          "ROC-AUC": 0.770109,
+          "CM Aktual Tepat, Pred Tepat": 9,
+          "CM Aktual Tepat, Pred Terlambat": 2465,
+          "CM Aktual Terlambat, Pred Tepat": 28,
+          "CM Aktual Terlambat, Pred Terlambat": 10036
+        },
+        {
+          "Weight Cat": 0.5,
+          "Weight Gauss": 0.5,
+          "Total Weight": 1.0,
+          "Accuracy": 0.803238,
+          "Precision Tepat Waktu": 0.528,
+          "Recall Tepat Waktu": 0.026677,
+          "F1 Tepat Waktu": 0.050789,
+          "Precision Terlambat": 0.80601,
+          "Recall Terlambat": 0.994138,
+          "F1 Terlambat": 0.890243,
+          "ROC-AUC": 0.783826,
+          "CM Aktual Tepat, Pred Tepat": 66,
+          "CM Aktual Tepat, Pred Terlambat": 2408,
+          "CM Aktual Terlambat, Pred Tepat": 59,
+          "CM Aktual Terlambat, Pred Terlambat": 10005
+        },
+        {
+          "Weight Cat": 0.6,
+          "Weight Gauss": 0.4,
+          "Total Weight": 1.0,
+          "Accuracy": 0.817515,
+          "Precision Tepat Waktu": 0.661458,
+          "Recall Tepat Waktu": 0.154002,
+          "F1 Tepat Waktu": 0.249836,
+          "Precision Terlambat": 0.825029,
+          "Recall Terlambat": 0.980624,
+          "F1 Terlambat": 0.896123,
+          "ROC-AUC": 0.791657,
+          "CM Aktual Tepat, Pred Tepat": 381,
+          "CM Aktual Tepat, Pred Terlambat": 2093,
+          "CM Aktual Terlambat, Pred Tepat": 195,
+          "CM Aktual Terlambat, Pred Terlambat": 9869
+        },
+        {
+          "Weight Cat": 0.7,
+          "Weight Gauss": 0.3,
+          "Total Weight": 1.0,
+          "Accuracy": 0.818073,
+          "Precision Tepat Waktu": 0.657423,
+          "Recall Tepat Waktu": 0.162894,
+          "F1 Tepat Waktu": 0.261095,
+          "Precision Terlambat": 0.826331,
+          "Recall Terlambat": 0.979134,
+          "F1 Terlambat": 0.896266,
+          "ROC-AUC": 0.799011,
+          "CM Aktual Tepat, Pred Tepat": 403,
+          "CM Aktual Tepat, Pred Terlambat": 2071,
+          "CM Aktual Terlambat, Pred Tepat": 210,
+          "CM Aktual Terlambat, Pred Terlambat": 9854
+        },
+        {
+          "Weight Cat": 0.8,
+          "Weight Gauss": 0.2,
+          "Total Weight": 1.0,
+          "Accuracy": 0.826288,
+          "Precision Tepat Waktu": 0.649495,
+          "Recall Tepat Waktu": 0.259903,
+          "F1 Tepat Waktu": 0.371247,
+          "Precision Terlambat": 0.841444,
+          "Recall Terlambat": 0.965521,
+          "F1 Terlambat": 0.899223,
+          "ROC-AUC": 0.802963,
+          "CM Aktual Tepat, Pred Tepat": 643,
+          "CM Aktual Tepat, Pred Terlambat": 1831,
+          "CM Aktual Terlambat, Pred Tepat": 347,
+          "CM Aktual Terlambat, Pred Terlambat": 9717
+        },
+        {
+          "Weight Cat": 0.9,
+          "Weight Gauss": 0.1,
+          "Total Weight": 1.0,
+          "Accuracy": 0.830276,
+          "Precision Tepat Waktu": 0.657847,
+          "Recall Tepat Waktu": 0.291431,
+          "F1 Tepat Waktu": 0.403922,
+          "Precision Terlambat": 0.846793,
+          "Recall Terlambat": 0.962738,
+          "F1 Terlambat": 0.901051,
+          "ROC-AUC": 0.803874,
+          "CM Aktual Tepat, Pred Tepat": 721,
+          "CM Aktual Tepat, Pred Terlambat": 1753,
+          "CM Aktual Terlambat, Pred Tepat": 375,
+          "CM Aktual Terlambat, Pred Terlambat": 9689
+        }
+      ],
+      "holdout": {
+        "accuracy": 0.8392344497607656,
+        "precision_tepat_waktu": 0.7017543859649122,
+        "recall_tepat_waktu": 0.32310177705977383,
+        "f1_tepat_waktu": 0.4424778761061947,
+        "precision_terlambat": 0.8529824561403508,
+        "recall_terlambat": 0.9662162162162162,
+        "f1_terlambat": 0.9060752888557585,
+        "roc_auc": 0.8393294225518876,
+        "n_test": 3135,
+        "n_test_tepat_waktu": 619,
+        "n_test_terlambat": 2516,
+        "confusion_matrix_labels": [
+          "Tepat Waktu",
+          "Terlambat"
+        ],
+        "confusion_matrix": [
+          [
+            200,
+            419
+          ],
+          [
+            85,
+            2431
+          ]
+        ]
+      },
+      "holdout_classification_report": {
+        "Tepat Waktu": {
+          "precision": 0.7017543859649122,
+          "recall": 0.32310177705977383,
+          "f1-score": 0.4424778761061947,
+          "support": 619.0
+        },
+        "Terlambat": {
+          "precision": 0.8529824561403508,
+          "recall": 0.9662162162162162,
+          "f1-score": 0.9060752888557585,
+          "support": 2516.0
+        },
+        "accuracy": 0.8392344497607656,
+        "macro avg": {
+          "precision": 0.7773684210526315,
+          "recall": 0.644658996637995,
+          "f1-score": 0.6742765824809767,
+          "support": 3135.0
+        },
+        "weighted avg": {
+          "precision": 0.823122751056269,
+          "recall": 0.8392344497607656,
+          "f1-score": 0.8145388300066421,
+          "support": 3135.0
+        }
+      },
+      "inference_distribution": [
+        {
+          "prediksi": 0,
+          "label": "Tepat Waktu",
+          "jumlah": 59,
+          "persen": 0.468254
+        },
+        {
+          "prediksi": 1,
+          "label": "Terlambat",
+          "jumlah": 12541,
+          "persen": 99.531746
+        },
+        {
+          "prediksi": "TOTAL",
+          "label": "",
+          "jumlah": 12600,
+          "persen": 100.0
+        }
+      ],
+      "by_angkatan": [
+        {
+          "angkatan": 2022,
+          "total": 4208,
+          "tepat_waktu": 58,
+          "terlambat": 4150,
+          "rata_prob_terlambat": 0.923916,
+          "persen_terlambat": 98.621673
+        },
+        {
+          "angkatan": 2023,
+          "total": 4046,
+          "tepat_waktu": 0,
+          "terlambat": 4046,
+          "rata_prob_terlambat": 0.978923,
+          "persen_terlambat": 100.0
+        },
+        {
+          "angkatan": 2024,
+          "total": 4346,
+          "tepat_waktu": 1,
+          "terlambat": 4345,
+          "rata_prob_terlambat": 0.968451,
+          "persen_terlambat": 99.97699
+        },
+        {
+          "angkatan": "TOTAL",
+          "total": 12600,
+          "tepat_waktu": 59,
+          "terlambat": 12541,
+          "rata_prob_terlambat": 0.95694,
+          "persen_terlambat": 99.531746
+        }
+      ],
+      "labeled_2022_99": {
+        "n": 99,
+        "n_aktual_tepat_waktu": 99,
+        "n_aktual_terlambat": 0,
+        "n_pred_tepat_waktu": 50,
+        "n_pred_terlambat": 49,
+        "accuracy": 0.5050505050505051,
+        "precision_tepat_waktu": 1.0,
+        "recall_tepat_waktu": 0.5050505050505051,
+        "f1_tepat_waktu": 0.6711409395973155,
+        "precision_terlambat": 0.0,
+        "recall_terlambat": 0.0,
+        "f1_terlambat": 0.0,
+        "confusion_matrix": [
+          [
+            50,
+            49
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "classification_report": {
+          "Tepat Waktu": {
+            "precision": 1.0,
+            "recall": 0.5050505050505051,
+            "f1-score": 0.6711409395973155,
+            "support": 99.0
+          },
+          "Terlambat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.5050505050505051,
+          "macro avg": {
+            "precision": 0.5,
+            "recall": 0.25252525252525254,
+            "f1-score": 0.33557046979865773,
+            "support": 99.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 0.5050505050505051,
+            "f1-score": 0.6711409395973155,
+            "support": 99.0
+          }
+        }
+      }
+    }
+  },
+  "comparison": [
+    {
+      "Metrik": "Best Weight Cat",
+      "Model A": 0.9,
+      "Model B": 0.9
+    },
+    {
+      "Metrik": "Best Weight Gauss",
+      "Model A": 0.1,
+      "Model B": 0.1
+    },
+    {
+      "Metrik": "CV Accuracy",
+      "Model A": 0.830994,
+      "Model B": 0.830276
+    },
+    {
+      "Metrik": "CV Precision Tepat Waktu",
+      "Model A": 0.6621,
+      "Model B": 0.657847
+    },
+    {
+      "Metrik": "CV Recall Tepat Waktu",
+      "Model A": 0.293048,
+      "Model B": 0.291431
+    },
+    {
+      "Metrik": "CV F1 Tepat Waktu",
+      "Model A": 0.406276,
+      "Model B": 0.403922
+    },
+    {
+      "Metrik": "CV F1 Terlambat",
+      "Model A": 0.901474,
+      "Model B": 0.901051
+    },
+    {
+      "Metrik": "Holdout Accuracy",
+      "Model A": 0.839553,
+      "Model B": 0.839234
+    },
+    {
+      "Metrik": "Holdout Precision Tepat Waktu",
+      "Model A": 0.704225,
+      "Model B": 0.701754
+    },
+    {
+      "Metrik": "Holdout Recall Tepat Waktu",
+      "Model A": 0.323102,
+      "Model B": 0.323102
+    },
+    {
+      "Metrik": "Holdout F1 Tepat Waktu",
+      "Model A": 0.442968,
+      "Model B": 0.442478
+    },
+    {
+      "Metrik": "Holdout F1 Terlambat",
+      "Model A": 0.906279,
+      "Model B": 0.906075
+    },
+    {
+      "Metrik": "Holdout ROC-AUC",
+      "Model A": 0.836861,
+      "Model B": 0.839329
+    }
+  ]
+}

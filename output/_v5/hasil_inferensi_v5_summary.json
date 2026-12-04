@@ -1,0 +1,234 @@
+{
+  "tujuan": "Colab == sistem: metode identik + sumber identik + versi identik + seed + schema",
+  "scikit_learn_version": "1.9.0",
+  "python_version": "3.11.15",
+  "repo_requirements": "scikit-learn==1.9.0",
+  "seed": 42,
+  "sumber_pelatihan": "D:\\TA\\TugasAkhirNita\\Data\\data fix\\Training_Dataset_Full(1).xlsx",
+  "sumber_inferensi": "D:\\TA\\TugasAkhirNita\\Data\\data fix\\Inference_Dataset_Full(1).xlsx",
+  "sumber_atau_iceberg_setara": "Iceberg _v3 (training_dataset_v3/inference_dataset_v3) dibuktikan identik dengan file sumber",
+  "metode": "Hybrid NB CategoricalNB(alpha=1.0)+GaussianNB(var_smoothing=1e-9); w_cat*logP_cat + w_gauss*logP_gauss; softmax; argmax; tidak threshold; w_cat+w_gauss=1; grid np.arange(0.1,1.0,0.1) w_gauss=1-w_cat; StratifiedKFold-10 shuffle rs=42; seleksi F1->Recall->Precision tepat waktu; holdout 0.2/42 stratify; model_final.fit(X_train) 80% (notebook); kategorikal angkatan_enc/jk_enc/ipk_kategori; no-FE kecepatan (pakai kolom data 2dp; NB kecepatan dari total_sks/semester ~ sama); no nulls; no re-split/shuffle/change",
+  "model_b_kecepatan_catatan": "skrip notebook Model B recompute kecepatan=total_sks/semester penuh; data kolom dibulatkan 2dp; angka kamu Colab == kolom data no-recompute; untuk parity pakai kolom data (atau selaraskan dgn skrip notebook + 'semester' vs 'Semester' inferensi + versi sklearn)",
+  "kelas": {
+    "0": "tepat waktu",
+    "1": "tidak tepat waktu",
+    "notebook_asli": {
+      "0": "Tepat Waktu",
+      "1": "Terlambat"
+    }
+  },
+  "models": {
+    "model_a_utama": {
+      "display_name": "Model A (Utama)",
+      "numerical_features": [
+        "total_sks",
+        "jumlah_mk"
+      ],
+      "categorical_features": [
+        "angkatan_enc",
+        "jk_enc",
+        "ipk_kategori"
+      ],
+      "best_weight_cat": 0.9,
+      "best_weight_gauss": 0.1,
+      "weights_source": "best_from_stratified_10fold_cv_on_pelatihan_only",
+      "cv_oof": {
+        "accuracy": 0.7316158877013877,
+        "n": 12538,
+        "precision_tepat_waktu": 0.5955899601219798,
+        "recall_tepat_waktu": 0.6074162679425837,
+        "f1_tepat_waktu": 0.6014449840104228,
+        "precision_tidak_tepat_waktu": 0.8016918429003022,
+        "recall_tidak_tepat_waktu": 0.793730557549653,
+        "f1_tidak_tepat_waktu": 0.7976913364997295,
+        "precision_macro": 0.698640901511141,
+        "recall_macro": 0.7005734127461184,
+        "f1_macro": 0.6995681602550761,
+        "precision_weighted": 0.7329802565218217,
+        "recall_weighted": 0.7316158877013877,
+        "f1_weighted": 0.7322654509194694,
+        "confusion_matrix": [
+          [
+            2539,
+            1641
+          ],
+          [
+            1724,
+            6634
+          ]
+        ]
+      },
+      "holdout_model_dilatih_80pct": {
+        "accuracy": 0.7212121212121212,
+        "n": 3135,
+        "precision_tepat_waktu": 0.5753303964757709,
+        "recall_tepat_waktu": 0.6248803827751196,
+        "f1_tepat_waktu": 0.5990825688073395,
+        "precision_tidak_tepat_waktu": 0.804,
+        "recall_tidak_tepat_waktu": 0.769377990430622,
+        "f1_tidak_tepat_waktu": 0.7863080684596577,
+        "precision_macro": 0.6896651982378854,
+        "recall_macro": 0.6971291866028708,
+        "f1_macro": 0.6926953186334985,
+        "precision_weighted": 0.7277767988252569,
+        "recall_weighted": 0.7212121212121212,
+        "f1_weighted": 0.7238995685755517,
+        "confusion_matrix": [
+          [
+            653,
+            392
+          ],
+          [
+            482,
+            1608
+          ]
+        ]
+      },
+      "holdout_report": {
+        "tepat waktu": {
+          "precision": 0.5753303964757709,
+          "recall": 0.6248803827751196,
+          "f1-score": 0.5990825688073395,
+          "support": 1045.0
+        },
+        "tidak tepat waktu": {
+          "precision": 0.804,
+          "recall": 0.769377990430622,
+          "f1-score": 0.7863080684596577,
+          "support": 2090.0
+        },
+        "accuracy": 0.7212121212121212,
+        "macro avg": {
+          "precision": 0.6896651982378854,
+          "recall": 0.6971291866028708,
+          "f1-score": 0.6926953186334985,
+          "support": 3135.0
+        },
+        "weighted avg": {
+          "precision": 0.7277767988252569,
+          "recall": 0.7212121212121212,
+          "f1-score": 0.7238995685755517,
+          "support": 3135.0
+        }
+      },
+      "evaluation_scheme": "notebook lama: model_final.fit(X_train) 80% pelatihan; grid CV hanya data pelatihan; holdout 0.2/42",
+      "inference_n": 12600,
+      "inference_counts_tepat_tidak": [
+        1764,
+        10836
+      ]
+    },
+    "model_b_pembanding": {
+      "display_name": "Model B (Pembanding, ada kebocoran label)",
+      "numerical_features": [
+        "selisih_sks",
+        "kecepatan_sks_per_semester"
+      ],
+      "categorical_features": [
+        "angkatan_enc",
+        "jk_enc",
+        "ipk_kategori"
+      ],
+      "best_weight_cat": 0.3,
+      "best_weight_gauss": 0.7,
+      "weights_source": "best_from_stratified_10fold_cv_on_pelatihan_only",
+      "cv_oof": {
+        "accuracy": 0.9925825490508853,
+        "n": 12538,
+        "precision_tepat_waktu": 0.9951538647928277,
+        "recall_tepat_waktu": 0.9825358851674642,
+        "f1_tepat_waktu": 0.9888046226074395,
+        "precision_tidak_tepat_waktu": 0.9913208893116158,
+        "recall_tidak_tepat_waktu": 0.9976070830342187,
+        "f1_tidak_tepat_waktu": 0.9944540521199833,
+        "precision_macro": 0.9932373770522218,
+        "recall_macro": 0.9900714841008414,
+        "f1_macro": 0.9916293373637114,
+        "precision_weighted": 0.9925987516111424,
+        "recall_weighted": 0.9925825490508853,
+        "f1_weighted": 0.9925706085594128,
+        "confusion_matrix": [
+          [
+            4107,
+            73
+          ],
+          [
+            20,
+            8338
+          ]
+        ]
+      },
+      "holdout_model_dilatih_80pct": {
+        "accuracy": 0.9952153110047847,
+        "n": 3135,
+        "precision_tepat_waktu": 0.9951923076923077,
+        "recall_tepat_waktu": 0.9904306220095693,
+        "f1_tepat_waktu": 0.9928057553956835,
+        "precision_tidak_tepat_waktu": 0.9952267303102625,
+        "recall_tidak_tepat_waktu": 0.9976076555023924,
+        "f1_tidak_tepat_waktu": 0.996415770609319,
+        "precision_macro": 0.9952095190012851,
+        "recall_macro": 0.9940191387559809,
+        "f1_macro": 0.9946107630025012,
+        "precision_weighted": 0.9952152561042777,
+        "recall_weighted": 0.9952153110047847,
+        "f1_weighted": 0.9952124322047737,
+        "confusion_matrix": [
+          [
+            1035,
+            10
+          ],
+          [
+            5,
+            2085
+          ]
+        ]
+      },
+      "holdout_report": {
+        "tepat waktu": {
+          "precision": 0.9951923076923077,
+          "recall": 0.9904306220095693,
+          "f1-score": 0.9928057553956835,
+          "support": 1045.0
+        },
+        "tidak tepat waktu": {
+          "precision": 0.9952267303102625,
+          "recall": 0.9976076555023924,
+          "f1-score": 0.996415770609319,
+          "support": 2090.0
+        },
+        "accuracy": 0.9952153110047847,
+        "macro avg": {
+          "precision": 0.9952095190012851,
+          "recall": 0.9940191387559809,
+          "f1-score": 0.9946107630025012,
+          "support": 3135.0
+        },
+        "weighted avg": {
+          "precision": 0.9952152561042777,
+          "recall": 0.9952153110047847,
+          "f1-score": 0.9952124322047737,
+          "support": 3135.0
+        }
+      },
+      "evaluation_scheme": "notebook lama: model_final.fit(X_train) 80% pelatihan; grid CV hanya data pelatihan; holdout 0.2/42",
+      "inference_n": 12600,
+      "inference_counts_tepat_tidak": [
+        7144,
+        5456
+      ]
+    }
+  },
+  "prediksi_berbeda": {
+    "jumlah": 7362,
+    "persen": 58.4286
+  },
+  "user_colab_reference": {
+    "model_a": "tepat 1764 / tidak 10836",
+    "model_b": "tepat 7144 / tidak 5456"
+  },
+  "csv": "hasil_inferensi_v5.csv",
+  "tidak_menimpa": true,
+  "tidak_mengubah_skrip_lama": true,
+  "tidak_mengubah_metode": true
+}

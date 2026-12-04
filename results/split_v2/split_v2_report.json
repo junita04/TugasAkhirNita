@@ -1,0 +1,117 @@
+{
+  "sumber": {
+    "file": "/opt/airflow/data/khs_join_full(1).xlsx",
+    "rows": 32703,
+    "unique_nim": 32703,
+    "duplicate_nim": 0
+  },
+  "training_v2": {
+    "table": "hive_iceberg.feature_store.training_v2",
+    "rows": 15772,
+    "unique_nim": 15772,
+    "duplicate_nim": 0,
+    "label_null": 0,
+    "status": {
+      "AKTIF": 2444,
+      "LULUS": 13328
+    },
+    "label_distribution": {
+      "0": 3192,
+      "1": 12580
+    },
+    "dedupe": {
+      "sebelum": 15772,
+      "sesudah": 15772,
+      "dibuang": 0
+    },
+    "schema": {
+      "id_mahasiswa": "string",
+      "jk_enc": "int",
+      "angkatan": "int",
+      "ip": "double",
+      "ipk": "double",
+      "total_sks": "int",
+      "jumlah_mk": "int",
+      "sks_seharusnya": "int",
+      "selisih_sks": "int",
+      "kecepatan_sks_per_semester": "double",
+      "ipk_kategori": "int",
+      "label": "int"
+    }
+  },
+  "inference_v2": {
+    "table": "hive_iceberg.feature_store.inference_v2",
+    "rows": 12501,
+    "unique_nim": 12501,
+    "duplicate_nim": 0,
+    "angkatan": {
+      "2022": 4109,
+      "2023": 4046,
+      "2024": 4346
+    },
+    "status": {
+      "AKTIF": 12501
+    },
+    "label_nonnull": 0,
+    "dedupe": {
+      "sebelum": 12501,
+      "sesudah": 12501,
+      "dibuang": 0
+    },
+    "schema": {
+      "id_mahasiswa": "string",
+      "jk_enc": "int",
+      "angkatan": "int",
+      "ip": "double",
+      "ipk": "double",
+      "total_sks": "int",
+      "jumlah_mk": "int",
+      "sks_seharusnya": "int",
+      "selisih_sks": "int",
+      "kecepatan_sks_per_semester": "double",
+      "ipk_kategori": "int"
+    }
+  },
+  "validasi": {
+    "overlap_nim": 0,
+    "training_label_null": 0,
+    "inference_label_nonnull": 0,
+    "inference_angkatan_di_luar_2022_2024": 0
+  },
+  "rekonsiliasi": {
+    "total_sumber": 32703,
+    "training": 15772,
+    "inference": 12501,
+    "dikecualikan": 4430,
+    "cek_jumlah": 32703,
+    "dikecualikan_per_status": {
+      "DIKELUARKAN": 1795,
+      "LAINNYA": 41,
+      "MENGUNDURKAN DIRI": 2567,
+      "WAFAT": 27
+    },
+    "dikecualikan_per_kelompok_angkatan": {
+      "2012-2021": 3207,
+      "2022-2024": 1223
+    },
+    "dikecualikan_2022_2024": 1223,
+    "dikecualikan_ip_null": 4430
+  },
+  "perbandingan_lama": {
+    "lama_training": 15505,
+    "lama_inference": 12338,
+    "baru_training": 15772,
+    "baru_inference": 12501,
+    "selisih_training": 267,
+    "selisih_inference": 163,
+    "baru_training_only": 267,
+    "lama_training_only": 0,
+    "baru_inference_only": 257,
+    "lama_inference_only": 94,
+    "lama_inference_dan_baru_training": 94,
+    "baru_training_angkatan_2022": 99,
+    "baru_training_bukan_2022": 168,
+    "baru_training_tanpa_khs_gold": 173,
+    "baru_inference_tanpa_khs_gold": 257
+  }
+}

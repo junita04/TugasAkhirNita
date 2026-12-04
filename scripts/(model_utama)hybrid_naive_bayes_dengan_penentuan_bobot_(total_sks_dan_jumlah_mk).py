@@ -23,8 +23,8 @@ from sklearn.metrics import (
     classification_report
 )
 
-TRAINING_PATH = "/content/training_dataset_full.xlsx"
-INFERENCE_PATH = "/content/inference_dataset_full.xlsx"
+TRAINING_PATH = "/content/Training_Dataset_Full(1).xlsx"
+INFERENCE_PATH = "/content/Inference_Dataset_Full(1).xlsx"
 
 
 df_training = pd.read_excel(TRAINING_PATH)
@@ -2336,82 +2336,34 @@ print("=" * 70)
 print("DISTRIBUSI HASIL PREDIKSI PER ANGKATAN")
 print("=" * 70)
 
-
 distribusi_prediksi_angkatan = (
     df_inference
-    .groupby(
-        ["angkatan", "prediksi"],
-        dropna=False
-    )
+    .groupby(["angkatan", "prediksi"], dropna=False)
     .size()
-    .unstack(
-        fill_value=0
-    )
+    .unstack(fill_value=0)
 )
-
 
 # Pastikan kolom prediksi selalu tersedia
-for kolom in [
-    "Tepat Waktu",
-    "Terlambat"
-]:
-
+for kolom in ["Tepat Waktu", "Terlambat"]:
     if kolom not in distribusi_prediksi_angkatan.columns:
+        distribusi_prediksi_angkatan[kolom] = 0
 
-        distribusi_prediksi_angkatan[
-            kolom
-        ] = 0
-
-
-# Urutan kolom
+# Urutan kolom dan urutan angkatan
 distribusi_prediksi_angkatan = (
-    distribusi_prediksi_angkatan[
-        [
-            "Tepat Waktu",
-            "Terlambat"
-        ]
-    ]
-)
-
-
-# Urutkan angkatan
-distribusi_prediksi_angkatan = (
-    distribusi_prediksi_angkatan
+    distribusi_prediksi_angkatan[["Tepat Waktu", "Terlambat"]]
     .sort_index()
 )
 
-
-display(
-    distribusi_prediksi_angkatan
-)
+display(distribusi_prediksi_angkatan)
 
 
 # ============================================================
 # 2. TOTAL DATA INFERENCE
 # ============================================================
 
-print(
-    "\nTotal mahasiswa inference :",
-    len(df_inference)
-)
-
-
-print(
-    "Total Tepat Waktu         :",
-    (
-        df_inference["prediksi"]
-        == "Tepat Waktu"
-    ).sum()
-)
-
-
-print(
-    "Total Terlambat           :",
-    (
-        df_inference["prediksi"]
-        == "Terlambat"
-    ).sum()
-)
+print("\nTotal mahasiswa inference :", len(df_inference))
+print("Total Tepat Waktu         :", (df_inference["prediksi"] == "Tepat Waktu").sum())
+print("Total Terlambat           :", (df_inference["prediksi"] == "Terlambat").sum())
 
 
 # ============================================================
@@ -2423,48 +2375,40 @@ print("=" * 70)
 print("RINGKASAN TOTAL HASIL PREDIKSI")
 print("=" * 70)
 
-
 ringkasan_prediksi = (
     df_inference["prediksi"]
     .value_counts()
-    .reindex(
-        [
-            "Tepat Waktu",
-            "Terlambat"
-        ],
-        fill_value=0
-    )
+    .reindex(["Tepat Waktu", "Terlambat"], fill_value=0)
 )
 
-
-display(
-    ringkasan_prediksi
-)
+display(ringkasan_prediksi)
 
 
 # ============================================================
-# 4. PERSENTASE HASIL PREDIKSI PER ANGKATAN
+# 4. JUMLAH DAN PERSENTASE HASIL PREDIKSI PER ANGKATAN
 # ============================================================
+
+total_per_angkatan = distribusi_prediksi_angkatan.sum(axis=1)
 
 distribusi_persen = (
     distribusi_prediksi_angkatan
-    .div(
-        distribusi_prediksi_angkatan.sum(axis=1),
-        axis=0
-    )
+    .div(total_per_angkatan, axis=0)
     * 100
 )
 
-
 print("\n")
 print("=" * 70)
-print("PERSENTASE HASIL PREDIKSI PER ANGKATAN (%)")
+print("JUMLAH DAN PERSENTASE HASIL PREDIKSI PER ANGKATAN")
 print("=" * 70)
 
+# Tabel gabungan: jumlah, total, dan persentase
+tabel_gabungan = distribusi_prediksi_angkatan.copy()
+tabel_gabungan["Total"] = total_per_angkatan
 
-display(
-    distribusi_persen.round(2)
-)
+for kolom in ["Tepat Waktu", "Terlambat"]:
+    tabel_gabungan[f"{kolom} (%)"] = distribusi_persen[kolom].round(2)
+
+display(tabel_gabungan)
 
 
 # ============================================================
@@ -2473,35 +2417,14 @@ display(
 
 ax = (
     distribusi_prediksi_angkatan
-    .plot(
-        kind="bar",
-        stacked=True,
-        figsize=(9, 5)
-    )
+    .plot(kind="bar", stacked=True, figsize=(9, 5))
 )
 
-
-ax.set_title(
-    "Distribusi Hasil Prediksi per Angkatan"
-)
-
-ax.set_xlabel(
-    "Angkatan"
-)
-
-ax.set_ylabel(
-    "Jumlah Mahasiswa"
-)
-
-ax.set_xticklabels(
-    ax.get_xticklabels(),
-    rotation=0
-)
-
-ax.legend(
-    title="Prediksi"
-)
-
+ax.set_title("Distribusi Hasil Prediksi per Angkatan")
+ax.set_xlabel("Angkatan")
+ax.set_ylabel("Jumlah Mahasiswa")
+ax.set_xticklabels(ax.get_xticklabels(), rotation=0)
+ax.legend(title="Prediksi")
 
 plt.tight_layout()
 plt.show()
@@ -2513,41 +2436,16 @@ plt.show()
 
 ax = (
     distribusi_persen
-    .plot(
-        kind="bar",
-        stacked=True,
-        figsize=(9, 5)
-    )
+    .plot(kind="bar", stacked=True, figsize=(9, 5))
 )
 
+ax.set_title("Persentase Hasil Prediksi per Angkatan")
+ax.set_xlabel("Angkatan")
+ax.set_ylabel("Persentase (%)")
+ax.set_xticklabels(ax.get_xticklabels(), rotation=0)
+ax.legend(title="Prediksi")
 
-ax.set_title(
-    "Persentase Hasil Prediksi per Angkatan"
-)
-
-ax.set_xlabel(
-    "Angkatan"
-)
-
-ax.set_ylabel(
-    "Persentase (%)"
-)
-
-ax.set_xticklabels(
-    ax.get_xticklabels(),
-    rotation=0
-)
-
-ax.legend(
-    title="Prediksi"
-)
-
-
-plt.ylim(
-    0,
-    100
-)
-
+plt.ylim(0, 100)
 plt.tight_layout()
 plt.show()
 

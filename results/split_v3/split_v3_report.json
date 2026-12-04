@@ -1,0 +1,122 @@
+{
+  "sumber": {
+    "file": "/opt/airflow/data/khs_join_full(1).xlsx",
+    "rows": 32703,
+    "unique_nim": 32703,
+    "duplicate_nim": 0
+  },
+  "training_v3": {
+    "table": "hive_iceberg.feature_store.training_v3",
+    "rows": 15673,
+    "unique_nim": 15673,
+    "label_null": 0,
+    "label_distribution": {
+      "0": 3093,
+      "1": 12580
+    },
+    "status": {
+      "AKTIF": 2444,
+      "LULUS": 13229
+    },
+    "angkatan_max": 2021,
+    "null_features": 0,
+    "dedupe": {
+      "sebelum": 15673,
+      "sesudah": 15673,
+      "dibuang": 0
+    }
+  },
+  "inference_v3": {
+    "table": "hive_iceberg.feature_store.inference_v3",
+    "rows": 12600,
+    "unique_nim": 12600,
+    "angkatan": {
+      "2022": 4208,
+      "2023": 4046,
+      "2024": 4346
+    },
+    "status": {
+      "AKTIF": 12501,
+      "LULUS": 99
+    },
+    "label_nonnull": 99,
+    "label_null": 12501,
+    "null_features": 0,
+    "dedupe": {
+      "sebelum": 12600,
+      "sesudah": 12600,
+      "dibuang": 0
+    }
+  },
+  "validasi": {
+    "overlap_nim": 0,
+    "training_label_null": 0,
+    "training_angkatan_max": 2021,
+    "inference_label_nonnull": 99,
+    "inference_label_null": 12501,
+    "inference_label_bukan_lulus_2022": 0,
+    "inference_angkatan_di_luar_2022_2024": 0
+  },
+  "rekonsiliasi": {
+    "total_sumber": 32703,
+    "training": 15673,
+    "inference": 12600,
+    "dikecualikan": 4430,
+    "cek_jumlah": 32703,
+    "dikecualikan_per_status": {
+      "DIKELUARKAN": 1795,
+      "LAINNYA": 41,
+      "MENGUNDURKAN DIRI": 2567,
+      "WAFAT": 27
+    },
+    "dikecualikan_per_angkatan": {
+      "2012-2021": 3207,
+      "2022-2024": 1223
+    },
+    "dikecualikan_2022_2024": 1223
+  },
+  "pindah_dari_v2": {
+    "dari_training_v2_ke_inference_v3": 99,
+    "status": {
+      "LULUS": 99
+    },
+    "angkatan": {
+      "2022": 99
+    },
+    "label": {
+      "0": 99
+    },
+    "training_v2_only": 99,
+    "training_v3_only": 0,
+    "inference_v2_only": 0,
+    "inference_v3_only": 99,
+    "v2_training": 15772,
+    "v2_inference": 12501,
+    "v3_training": 15673,
+    "v3_inference": 12600
+  },
+  "perbandingan_lama": {
+    "lama_training": 15505,
+    "lama_inference": 12338,
+    "v3_training": 15673,
+    "v3_inference": 12600,
+    "selisih_training": 168,
+    "selisih_inference": 262,
+    "v3_training_only": 168,
+    "lama_training_only": 0,
+    "v3_inference_only": 262,
+    "lama_inference_only": 0,
+    "lama_inference_di_v3_inference": 12338,
+    "lama_inference_di_v3_training": 0,
+    "training_baru_status": {
+      "AKTIF": 26,
+      "LULUS": 142
+    },
+    "inference_baru_status": {
+      "AKTIF": 257,
+      "LULUS": 5
+    },
+    "training_baru_tanpa_khs_gold": 168,
+    "inference_baru_tanpa_khs_gold": 262
+  }
+}

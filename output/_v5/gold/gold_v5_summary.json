@@ -1,0 +1,104 @@
+{
+  "sumber": "/opt/airflow/data/_v5_input/hasil_inferensi_v5.csv",
+  "model": "Model A (Utama)",
+  "weight_cat": 0.9,
+  "weight_gauss": 0.1,
+  "kelas": {
+    "0": "tepat waktu",
+    "1": "tidak tepat waktu"
+  },
+  "jumlah_baris_prediksi": 12600,
+  "distribusi_model_a": {
+    "tepat_waktu": 1764,
+    "tidak_tepat_waktu": 10836
+  },
+  "katalog": [
+    "iceberg",
+    "hive_iceberg"
+  ],
+  "namespace": "gold",
+  "layer": "gold",
+  "tabel": [
+    "iceberg.gold.hasil_inferensi_model_a_utama_v5",
+    "hive_iceberg.gold.hasil_inferensi_model_a_utama_v5",
+    "iceberg.gold.prediksi_per_angkatan_model_a_utama_v5_v5_summary",
+    "hive_iceberg.gold.prediksi_per_angkatan_model_a_utama_v5_v5_summary",
+    "iceberg.gold.prediksi_per_angkatan_model_a_utama_v5",
+    "hive_iceberg.gold.prediksi_per_angkatan_model_a_utama_v5"
+  ],
+  "results": [
+    {
+      "tabel": "iceberg.gold.hasil_inferensi_model_a_utama_v5",
+      "source_rows": 12600,
+      "iceberg_rows": 12600,
+      "rows_match": true,
+      "status": "CREATED"
+    },
+    {
+      "tabel": "hive_iceberg.gold.hasil_inferensi_model_a_utama_v5",
+      "source_rows": 12600,
+      "iceberg_rows": 12600,
+      "rows_match": true,
+      "status": "CREATED"
+    },
+    {
+      "tabel": "iceberg.gold.prediksi_per_angkatan_model_a_utama_v5_v5_summary",
+      "source_rows": 3,
+      "iceberg_rows": 3,
+      "rows_match": true,
+      "status": "CREATED"
+    },
+    {
+      "tabel": "hive_iceberg.gold.prediksi_per_angkatan_model_a_utama_v5_v5_summary",
+      "source_rows": 3,
+      "iceberg_rows": 3,
+      "rows_match": true,
+      "status": "CREATED"
+    },
+    {
+      "tabel": "iceberg.gold.prediksi_per_angkatan_model_a_utama_v5",
+      "source_rows": 4,
+      "iceberg_rows": 4,
+      "rows_match": true,
+      "status": "CREATED"
+    },
+    {
+      "tabel": "hive_iceberg.gold.prediksi_per_angkatan_model_a_utama_v5",
+      "source_rows": 4,
+      "iceberg_rows": 4,
+      "rows_match": true,
+      "status": "CREATED"
+    }
+  ],
+  "superset": {
+    "trino": "trino://trino@trino:8082/iceberg",
+    "katalog_superset": "iceberg",
+    "schema": "gold",
+    "dataset_kandidat": [
+      "iceberg.gold.hasil_inferensi_model_a_utama_v5",
+      "iceberg.gold.prediksi_per_angkatan_model_a_utama_v5",
+      "iceberg.gold.prediksi_per_angkatan_model_a_utama_v5_v5_summary"
+    ],
+    "catatan": "Superset membaca Trino iceberg; tambahkan dataset iceberg.gold.<tabel>; tidak menimpa tabel existing"
+  },
+  "tidak_menimpa": true,
+  "jalur": "Jalur A (tidak re-run khs_join_full)",
+  "khs_join": "tidak dipakai; sumber _v5 Training_Dataset_Full(1)+Inference_Dataset_Full(1)",
+  "kolom_prediksi": [
+    "id_mahasiswa",
+    "angkatan",
+    "total_sks",
+    "jumlah_mk",
+    "selisih_sks",
+    "kecepatan_sks_per_semester",
+    "angkatan_enc",
+    "jk_enc",
+    "ipk_kategori",
+    "prediksi",
+    "prediksi_label",
+    "prob_tepat_waktu",
+    "prob_terlambat",
+    "model",
+    "sumber_prediksi"
+  ]
+}
